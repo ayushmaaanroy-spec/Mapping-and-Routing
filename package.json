@@ -1,14 +1,15 @@
 {
-  "name": "atlas",
+  "name": "mapping-and-routing",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "A routing engine built from scratch over raw OpenStreetMap data. No map libraries.",
+  "description": "A routing engine built from scratch on raw OpenStreetMap data. No map libraries, no dependencies.",
   "engines": {
     "node": ">=22.18"
   },
   "scripts": {
     "test": "node test/selftest.ts",
-    "scan": "node src/cli.ts scan"
+    "scan": "node src/cli.ts scan",
+    "serve": "node --max-old-space-size=14336 src/cli.ts serve"
   }
 }

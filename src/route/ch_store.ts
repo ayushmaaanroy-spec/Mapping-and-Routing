@@ -15,6 +15,8 @@ import { readFile, writeFile, stat } from 'node:fs/promises';
 import { ContractedGraph } from './ch.ts';
 import type { ChStats } from './ch.ts';
 
+// On disk format tag, not the project name. Changing it would throw away every
+// contracted hierarchy already on disk, which is minutes of work each.
 const MAGIC = 'ATLASCH1';
 
 interface Section { off: number; len: number }
@@ -77,7 +79,7 @@ export async function loadCh(
   const buf = await readFile(path);
 
   if (buf.subarray(0, MAGIC.length).toString('ascii') !== MAGIC) {
-    throw new Error(`${path} is not an Atlas hierarchy`);
+    throw new Error(`${path} is not a hierarchy cache`);
   }
 
   const headerLen = buf.readUInt32LE(MAGIC.length);

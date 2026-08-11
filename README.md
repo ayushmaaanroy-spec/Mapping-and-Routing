@@ -1,4 +1,4 @@
-# Atlas
+# Mapping and Routing
 
 A routing engine built from scratch on raw OpenStreetMap data.
 

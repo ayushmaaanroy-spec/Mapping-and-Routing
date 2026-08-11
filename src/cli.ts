@@ -1,5 +1,5 @@
 /**
- * Atlas CLI.
+ * Command line entry point.
  *
  * Usage:
  *   node src/cli.ts scan <file.osm.pbf>    inventory an extract

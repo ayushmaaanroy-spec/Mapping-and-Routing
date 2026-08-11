@@ -15,6 +15,8 @@
 import { readFile, writeFile, stat } from 'node:fs/promises';
 import type { RoadGraph, RawRestriction, ExtractStats } from './extract.ts';
 
+// Kept as is on purpose. This is the on disk format tag, not the project name,
+// so changing it would invalidate every cache already built.
 const MAGIC = 'ATLASG04';
 
 interface Section { off: number; len: number }
@@ -98,7 +100,7 @@ export async function loadGraph(path: string): Promise<RoadGraph> {
   const buf = await readFile(path);
 
   if (buf.subarray(0, MAGIC.length).toString('ascii') !== MAGIC) {
-    throw new Error(`${path} is not an Atlas graph (or was written by an older version)`);
+    throw new Error(`${path} is not a graph cache, or was written by an older version`);
   }
 
   const headerLen = buf.readUInt32LE(MAGIC.length);

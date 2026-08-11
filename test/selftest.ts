@@ -236,7 +236,7 @@ function near(a: number, b: number): boolean {
 }
 
 async function main(): Promise<void> {
-  const path = join(tmpdir(), `atlas-selftest-${process.pid}.osm.pbf`);
+  const path = join(tmpdir(), `selftest-${process.pid}.osm.pbf`);
   await writeFile(path, buildFile());
 
   const gotNodes: ExpectedNode[] = [];

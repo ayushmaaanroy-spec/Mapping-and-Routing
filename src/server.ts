@@ -58,7 +58,7 @@ export interface ServerContext {
 }
 
 export async function startServer(pbfPath: string, port: number): Promise<void> {
-  console.log(`\nAtlas viewer\n`);
+  console.log(`\nMapping and Routing viewer\n`);
   const g = await loadOrBuild(pbfPath, buildGraph);
   const csr = new Csr(g);
   const turns = new TurnTable(csr, g.restrictions);
