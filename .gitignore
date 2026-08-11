@@ -1,0 +1,15 @@
+# Everything under data/ is a large, reproducible artifact: ODbL extracts from
+# geofabrik.de plus the graph and hierarchy caches derived from them. Together
+# they run to gigabytes and must never enter git history.
+#
+# Deny the whole directory instead of listing extensions. The old per extension
+# version quietly missed the suffixed caches, since "*.chturn" does not match
+# "ontario-latest.chturn-time". That nearly committed a 559 MB file.
+data/*
+!data/.gitkeep
+
+node_modules/
+
+# Transient capture written by POST /api/snapshot. The checked-in route images
+# beside it are documentation and are kept.
+web/snapshot.png

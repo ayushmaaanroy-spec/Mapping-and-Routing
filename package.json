@@ -1,0 +1,14 @@
+{
+  "name": "atlas",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A routing engine built from scratch over raw OpenStreetMap data. No map libraries.",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node test/selftest.ts",
+    "scan": "node src/cli.ts scan"
+  }
+}
